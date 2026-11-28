@@ -44,6 +44,7 @@ export const browserTestConfig: ViteUserConfig = {
     browser: {
       // Multiple parallel browser instances are expensive in CI; run files
       // serially there instead.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- intentional: this package's vitest peer floor is >=4.0.0, where `browser.fileParallelism` is the supported field, and the top-level replacement also governs non-browser file scheduling.
       fileParallelism: !isCi,
       enabled: true,
       provider: playwright({
