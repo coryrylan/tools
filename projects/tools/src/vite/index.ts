@@ -25,6 +25,7 @@ function createLibraryBuildConfig(
       target,
       minify: false,
       lib: { entry, formats: ['es'] },
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- intentional: the replacement `rolldownOptions` only exists in vite >=8.4, and this package's vite peer floor is >=8.0.0, so emitting it would silently drop these options for supported consumers.
       rollupOptions: {
         external: id => !id.startsWith('.') && !id.startsWith('/'),
         output: {

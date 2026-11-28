@@ -4,7 +4,7 @@ npm.package_manager = "pnpm"
 
 [tools]
 node = "26.8.1"
-pnpm = "11.25.0"
+pnpm = "12.23.0"
 vale = "3.15.1"
 
 [tasks.clean]
