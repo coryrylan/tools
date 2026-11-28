@@ -1,3 +1,9 @@
+## [1.5.3](https://github.com/coryrylan/tools/compare/tools-v1.5.2...tools-v1.5.3) (2026-11-28)
+
+### Bug Fixes
+
+* **tools:** update dependencies ([7fc9127](https://github.com/coryrylan/tools/commit/7fc9127a977b38b47006c659e82dfabcce29f61d))
+
 ## [1.5.2](https://github.com/coryrylan/tools/compare/tools-v1.5.1...tools-v1.5.2) (2026-11-09)
 
 ### Bug Fixes
