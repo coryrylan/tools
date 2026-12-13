@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/coryrylan/tools/compare/tools-v1.5.3...tools-v1.6.0) (2026-12-13)
+
+### Features
+
+* **tools:** refactor greeting and audio summary extensions ([e1d9557](https://github.com/coryrylan/tools/commit/e1d9557eb677667b19ea71641a1fac3af31a1700))
+
 ## [1.5.3](https://github.com/coryrylan/tools/compare/tools-v1.5.2...tools-v1.5.3) (2026-11-28)
 
 ### Bug Fixes
