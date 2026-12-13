@@ -140,10 +140,10 @@ To load only this extension, use `"extensions": ["+dist/pi/tps/index.js"]` in th
 
 ### Audio in remote sessions
 
-`greeting` and `audio-summary` play nothing when `MOSHI_CLIENT=1` is set in the environment. [Moshi](https://getmoshi.app/docs/terminal-sessions#moshi-client-environment-flag) exports that variable into the remote shell, and audio spoken there would come out of the host the user connected away from. Both extensions keep their UI notifications, so the greeting and the turn summary still reach the terminal as text.
+`greeting` and `audio-summary` mute playback when `MOSHI_CLIENT=1` or `REMOTE_CLIENT=1` is set. Both extensions still show text notifications in Pi. Moshi sets `MOSHI_CLIENT=1` in the remote shell to identify the session. [Moshi terminal sessions](https://getmoshi.app/docs/terminal-sessions#moshi-client-environment-flag)
 
-Set the same variable by hand to mute both extensions in any other remote or shared session:
+For other remote or shared sessions, set `REMOTE_CLIENT=1` in the shell that launches Pi.
 
 ```sh
-export MOSHI_CLIENT=1
+export REMOTE_CLIENT=1
 ```

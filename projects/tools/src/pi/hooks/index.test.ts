@@ -211,6 +211,31 @@ describe('agentsHooksExtension', () => {
       expect(ctx.notifications.some(([message]) => message.includes('trust is denied'))).toBe(true);
     });
 
+    it('should stay silent at untrusted startup when the directory has no hooks file', async () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const spawn = vi.spyOn(childProcess, 'spawn');
+      const fake = createFakePi();
+      const ctx = createFakeContext({ cwd: projectRoot, trusted: false, mode: 'print', hasUI: false });
+
+      await fake.sessionStart({ type: 'session_start', reason: 'startup' }, ctx);
+      await runToolLifecycle(fake, ctx);
+
+      expect(error).not.toHaveBeenCalled();
+      expect(ctx.notifications).toEqual([]);
+      expect(spawn).not.toHaveBeenCalled();
+    });
+
+    it('should warn on stderr at untrusted print-mode startup when a hooks file is skipped', async () => {
+      writeLifecycleHooks();
+      const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const fake = createFakePi();
+      const ctx = createFakeContext({ cwd: projectRoot, trusted: false, mode: 'print', hasUI: false });
+
+      await fake.sessionStart({ type: 'session_start', reason: 'startup' }, ctx);
+
+      expect(error).toHaveBeenCalledWith(expect.stringContaining('trust is denied'));
+    });
+
     it('should fail closed when the host does not expose the trust API', async () => {
       writeLifecycleHooks();
       const spawn = vi.spyOn(childProcess, 'spawn');

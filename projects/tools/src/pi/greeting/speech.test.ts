@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ExtensionContext } from '@earendil-works/pi-coding-agent';
+import * as audio from '../internals/index.js';
 import { GREETINGS, pickRandomGreeting, speakWithSay } from './speech.js';
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 function createFakeContext(overrides: {
@@ -37,7 +39,7 @@ describe('speakWithSay', () => {
 
     // An already-aborted signal guarantees speakWithSay returns before
     // spawning `say`, so this test never produces audio.
-    await speakWithSay('hello', ctx, AbortSignal.abort());
+    await speakWithSay('hello', ctx, { signal: AbortSignal.abort() });
 
     expect(notifications).toEqual([['👋 hello', 'info']]);
   });
@@ -46,30 +48,70 @@ describe('speakWithSay', () => {
     const notifications: Array<[string, string | undefined]> = [];
     const ctx = createFakeContext({ hasUI: false, notifications });
 
-    await speakWithSay('hello', ctx, AbortSignal.abort());
+    await speakWithSay('hello', ctx, { signal: AbortSignal.abort() });
 
     expect(notifications).toEqual([]);
+  });
+
+  it.each([false, true])('should finish without accessing a stale context with UI=%s', async hasUI => {
+    vi.spyOn(audio, 'isAudioPlaybackAllowed').mockReturnValue(true);
+    vi.spyOn(audio, 'speakText').mockResolvedValue(undefined);
+    const controller = new AbortController();
+    let active = true;
+    const ctx = {
+      ...createFakeContext({ hasUI }),
+      get hasUI() {
+        if (!active) throw new Error('Extension context is stale');
+        return hasUI;
+      }
+    };
+
+    const speaking = speakWithSay('hello', ctx, { shutdownSignal: controller.signal });
+    if (hasUI) controller.abort();
+    active = false;
+
+    await expect(speaking).resolves.toBeUndefined();
+  });
+
+  it('should clear the speaking status when a greet tool call is cancelled', async () => {
+    vi.spyOn(audio, 'isAudioPlaybackAllowed').mockReturnValue(true);
+    vi.spyOn(audio, 'speakText').mockResolvedValue(undefined);
+    const controller = new AbortController();
+    const statusCalls: Array<[string, string | undefined]> = [];
+    const ctx = createFakeContext({ hasUI: true, statusCalls });
+
+    const speaking = speakWithSay('hello', ctx, { signal: controller.signal });
+    controller.abort();
+    await speaking;
+
+    expect(statusCalls).toEqual([
+      ['greeting', '🔊 greeting'],
+      ['greeting', undefined]
+    ]);
   });
 
   it('should resolve without throwing when the signal is already aborted', async () => {
     const ctx = createFakeContext({ hasUI: false });
 
-    await expect(speakWithSay('hello', ctx, AbortSignal.abort())).resolves.toBeUndefined();
+    await expect(speakWithSay('hello', ctx, { signal: AbortSignal.abort() })).resolves.toBeUndefined();
   });
 });
 
 describe('speakWithSay with playback suppressed', () => {
-  it('should notify but never reach the speaking status when MOSHI_CLIENT is 1', async () => {
-    vi.stubEnv('MOSHI_CLIENT', '1');
+  it.each(['MOSHI_CLIENT', 'REMOTE_CLIENT'])('should show the greeting silently when %s is 1', async flag => {
+    vi.stubEnv('MOSHI_CLIENT', undefined);
+    vi.stubEnv('REMOTE_CLIENT', undefined);
+    vi.stubEnv(flag, '1');
+    const speakText = vi.spyOn(audio, 'speakText').mockResolvedValue(undefined);
     const notifications: Array<[string, string | undefined]> = [];
     const statusCalls: Array<[string, string | undefined]> = [];
     const ctx = createFakeContext({ hasUI: true, notifications, statusCalls });
 
-    // The status is set immediately before `say` is spawned, so an empty
-    // status log proves this call produced no audio on macOS either.
-    await speakWithSay('hello', ctx, undefined);
+    expect(audio.isAudioPlaybackSuppressed()).toBe(true);
+    await speakWithSay('hello', ctx);
 
     expect(notifications).toEqual([['👋 hello', 'info']]);
     expect(statusCalls).toEqual([]);
+    expect(speakText).not.toHaveBeenCalled();
   });
 });

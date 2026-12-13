@@ -18,15 +18,17 @@ export function pickRandomGreeting(): string {
 export async function speakWithSay(
   text: string,
   ctx: ExtensionContext,
-  signal: AbortSignal | undefined
+  { signal, shutdownSignal }: { signal?: AbortSignal | undefined; shutdownSignal?: AbortSignal } = {}
 ): Promise<void> {
   notifyUser(ctx, `👋 ${text}`);
-  if (!isAudioPlaybackAllowed(signal)) return;
+  const playbackSignal = signal ?? shutdownSignal;
+  if (!isAudioPlaybackAllowed(playbackSignal)) return;
 
+  const hasUI = ctx.hasUI;
   setExtensionStatus(ctx, STATUS_KEY, '🔊 greeting');
   try {
-    await speakText(text, signal);
+    await speakText(text, playbackSignal);
   } finally {
-    setExtensionStatus(ctx, STATUS_KEY, undefined);
+    if (hasUI && !shutdownSignal?.aborted) setExtensionStatus(ctx, STATUS_KEY, undefined);
   }
 }

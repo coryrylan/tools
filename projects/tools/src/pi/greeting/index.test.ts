@@ -7,13 +7,15 @@ import type {
   ToolDefinition
 } from '@earendil-works/pi-coding-agent';
 import greetingExtension from './index.js';
+import type { speakWithSay } from './speech.js';
 
 type SessionStartHandler = (event: SessionStartEvent, ctx: ExtensionContext) => unknown;
-type SpeakGreeting = (text: string, ctx: ExtensionContext, signal: AbortSignal | undefined) => Promise<void>;
+type SpeakGreeting = typeof speakWithSay;
 
 interface FakePi {
   pi: ExtensionAPI;
   sessionStartHandlers: SessionStartHandler[];
+  sessionShutdownHandlers: Array<() => void>;
   tools: Map<string, ToolDefinition>;
 }
 
@@ -24,19 +26,21 @@ interface FakePi {
  */
 function createFakePi(): FakePi {
   const sessionStartHandlers: SessionStartHandler[] = [];
+  const sessionShutdownHandlers: Array<() => void> = [];
   const tools = new Map<string, ToolDefinition>();
   const fakePi = {
-    on: (event: string, handler: SessionStartHandler) => {
+    on: (event: string, handler: SessionStartHandler | (() => void)) => {
       if (event === 'session_start') sessionStartHandlers.push(handler);
+      if (event === 'session_shutdown') sessionShutdownHandlers.push(handler as () => void);
     },
     registerTool: (tool: ToolDefinition) => {
       tools.set(tool.name, tool);
     }
   };
-  return { pi: fakePi as unknown as ExtensionAPI, sessionStartHandlers, tools };
+  return { pi: fakePi as unknown as ExtensionAPI, sessionStartHandlers, sessionShutdownHandlers, tools };
 }
 
-/** Minimal fake `ExtensionToolContext`, cast narrowly - no field is read by the fake `speak` used in these tests. */
+/** Minimal fake `ExtensionToolContext` for the extension's lifecycle and tool wiring. */
 function createFakeContext(): ExtensionToolContext {
   return {
     hasUI: false,
@@ -77,6 +81,22 @@ describe('greetingExtension', () => {
       await sessionStartHandlers[0]?.({ type: 'session_start', reason }, createFakeContext());
 
       expect(spoken).toHaveLength(1);
+    });
+
+    it('should cancel pending startup speech when Pi shuts down the session', async () => {
+      const { pi, sessionStartHandlers, sessionShutdownHandlers } = createFakePi();
+      let signal: AbortSignal | undefined;
+      const speak: SpeakGreeting = (_text, _ctx, options) => {
+        signal = options?.shutdownSignal;
+        return Promise.resolve();
+      };
+      greetingExtension(pi, speak);
+
+      await sessionStartHandlers[0]?.({ type: 'session_start', reason: 'startup' }, createFakeContext());
+      expect(signal?.aborted).toBe(false);
+
+      sessionShutdownHandlers[0]?.();
+      expect(signal?.aborted).toBe(true);
     });
 
     it.each(['reload', 'resume', 'fork'] as const)('should not speak when reason is %s', async reason => {

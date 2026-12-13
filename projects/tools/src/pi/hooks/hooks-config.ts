@@ -46,7 +46,8 @@ export interface HookRuntime {
 /** Loads only explicitly authorized cwd-local hooks. Missing files and failures never execute commands. */
 export async function loadHookRuntime(ctx: ExtensionContext, controller = new AbortController()): Promise<HookRuntime> {
   if (!isProjectTrusted(ctx)) {
-    return { hooks: {}, disabledReason: 'Pi project trust is denied or unavailable.' };
+    const disabledReason = 'Pi project trust is denied or unavailable.';
+    return (await hasNoHooksFile(ctx.cwd)) ? { hooks: {} } : { hooks: {}, disabledReason };
   }
 
   let hooksFile: string | undefined;
@@ -66,6 +67,17 @@ export async function loadHookRuntime(ctx: ExtensionContext, controller = new Ab
   } catch (error) {
     // Filesystem/configuration boundary: invalid JSON, inaccessible paths, and trust-store failures disable hooks.
     return { hooksFile, hooks: {}, loadError: getErrorMessage(error) };
+  }
+}
+
+/** True only when the working directory clearly has no hooks file to skip; any doubt keeps the warning. */
+async function hasNoHooksFile(cwd: string): Promise<boolean> {
+  try {
+    const resolution = await findHooksFile(await realpath(cwd));
+    return resolution.path === undefined && resolution.disabledReason === undefined;
+  } catch {
+    // Filesystem boundary: an unresolvable working directory keeps the warning.
+    return false;
   }
 }
 

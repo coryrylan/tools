@@ -1,9 +1,6 @@
-import type { ExtensionAPI, ExtensionContext } from '@earendil-works/pi-coding-agent';
+import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 import { Type } from 'typebox';
 import { pickRandomGreeting, speakWithSay } from './speech.js';
-
-/** Speaking strategy used by both the session-start greeting and the `greet` tool. */
-type SpeakGreeting = (text: string, ctx: ExtensionContext, signal: AbortSignal | undefined) => Promise<void>;
 
 /**
  * Registers the extension: speaks a random greeting via macOS `say` on
@@ -12,11 +9,20 @@ type SpeakGreeting = (text: string, ctx: ExtensionContext, signal: AbortSignal |
  * @param pi - Subscribes to lifecycle events and registers tools.
  * @param speak - Speaking strategy; overridable so tests avoid audio.
  */
-export default function greetingExtension(pi: ExtensionAPI, speak: SpeakGreeting = speakWithSay): void {
+export default function greetingExtension(pi: ExtensionAPI, speak: typeof speakWithSay = speakWithSay): void {
+  let startupSpeech: AbortController | undefined;
+
+  pi.on('session_shutdown', () => {
+    startupSpeech?.abort();
+    startupSpeech = undefined;
+  });
+
   pi.on('session_start', (event, ctx) => {
     if (event.reason !== 'startup' && event.reason !== 'new') return;
-    // Fire-and-forget so speaking never delays the session becoming interactive.
-    void speak(pickRandomGreeting(), ctx, undefined);
+    startupSpeech?.abort();
+    startupSpeech = new AbortController();
+    // Start speech in the background and cancel it when Pi shuts down the session.
+    void speak(pickRandomGreeting(), ctx, { shutdownSignal: startupSpeech.signal });
   });
 
   pi.registerTool({
@@ -29,7 +35,7 @@ export default function greetingExtension(pi: ExtensionAPI, speak: SpeakGreeting
     // eslint-disable-next-line max-params -- signature is mandated by ToolDefinition.execute in @earendil-works/pi-coding-agent, not under this module's control
     async execute(_toolCallId, _params, signal, _onUpdate, ctx) {
       const greeting = `${pickRandomGreeting()}...`;
-      await speak(greeting, ctx, signal);
+      await speak(greeting, ctx, { signal });
       return {
         content: [{ type: 'text' as const, text: `Greeted the user aloud: "${greeting}"` }],
         details: { greeting }

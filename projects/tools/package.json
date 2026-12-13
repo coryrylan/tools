@@ -65,7 +65,7 @@
       "default": "./dist/pi/greeting/index.js"
     },
     "./pi/audio-summary": {
-      "types": "./dist/pi/audio-summary/index.d.ts",
+      "types": "./dist/pi/summary/index.d.ts",
       "default": "./dist/pi/audio-summary/index.js"
     },
     "./pi/hooks": {
@@ -153,8 +153,8 @@
     }
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.7.0",
-    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.1.1",
     "@html-eslint/eslint-plugin": "0.69.0",

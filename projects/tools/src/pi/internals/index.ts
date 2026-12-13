@@ -9,7 +9,7 @@ const SAY_SPEED = 1.1;
 
 export function isAudioPlaybackSuppressed(): boolean {
   // https://getmoshi.app/docs/terminal-sessions#moshi-client-environment-flag
-  return process.env['MOSHI_CLIENT'] === '1';
+  return process.env['MOSHI_CLIENT'] === '1' || process.env['REMOTE_CLIENT'] === '1';
 }
 
 export function isAudioPlaybackAllowed(signal?: AbortSignal): boolean {
