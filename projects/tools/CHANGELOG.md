@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/coryrylan/tools/compare/tools-v1.6.0...tools-v1.7.0) (2026-12-21)
+
+### Features
+
+* **tools:** add oxfmt support ([941f361](https://github.com/coryrylan/tools/commit/941f3619331b75699eae7215a83ccec0db34195f))
+
 ## [1.6.0](https://github.com/coryrylan/tools/compare/tools-v1.5.3...tools-v1.6.0) (2026-12-13)
 
 ### Features
