@@ -10,7 +10,7 @@
     "ci": "wireit",
     "lint": "wireit",
     "format": "wireit",
-    "format:fix": "prettier --write .",
+    "format:fix": "oxfmt",
     "lint:knip": "wireit",
     "lint:styles": "wireit",
     "lint:vale": "wireit",
@@ -35,7 +35,7 @@
     "eslint": "10.17.0",
     "knip": "6.56.0",
     "husky": "9.1.7",
-    "prettier": "3.10.3",
+    "oxfmt": "0.83.0",
     "semantic-release": "25.0.9",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
@@ -70,14 +70,13 @@
       "command": "cd projects/tools && HUSKY=0 pnpm exec semantic-release"
     },
     "format": {
-      "command": "prettier --check .",
+      "command": "oxfmt --check",
       "dependencies": [
         "./projects/tools:build"
       ],
       "files": [
-        "**/*.{js,cjs,mjs,ts,mts,cts,json,md,yml,yaml,css,html,svg}",
-        "prettier.config.js",
-        ".prettierignore",
+        "**/*.{js,cjs,mjs,ts,mts,cts,json,md,yml,yaml,css,html,svg,toml}",
+        "oxfmt.config.ts",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.wireit/**",
@@ -98,7 +97,7 @@
       "output": []
     },
     "lint:vale": {
-      "command": "vale --config=.vale.ini --glob='*.md' README.md projects/tools/README.md projects/docs/README.md projects/tools/src/eslint/docs projects/tools/src/prettier/docs projects/tools/src/stylelint/docs projects/tools/src/vite/docs projects/tools/src/vitest/docs projects/tools/src/vale/docs projects/tools/src/pi/docs projects/docs/src",
+      "command": "vale --config=.vale.ini --glob='*.md' README.md projects/tools/README.md projects/docs/README.md projects/tools/src/eslint/docs projects/tools/src/prettier/docs projects/tools/src/oxfmt/docs projects/tools/src/stylelint/docs projects/tools/src/vite/docs projects/tools/src/vitest/docs projects/tools/src/vale/docs projects/tools/src/pi/docs projects/docs/src",
       "files": [
         ".vale.ini",
         "README.md",

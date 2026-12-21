@@ -12,6 +12,7 @@ Which `@coryrylan/tools` surface is affected?
 
 - [ ] `@coryrylan/tools/eslint` — ESLint configs and custom rules
 - [ ] `@coryrylan/tools/prettier` — Prettier config
+- [ ] `@coryrylan/tools/oxfmt` — Oxfmt config
 - [ ] `@coryrylan/tools/stylelint` — Stylelint config
 - [ ] `@coryrylan/tools/vite` — Vite config factories and plugins
 - [ ] `@coryrylan/tools/vitest` — Vitest presets
@@ -26,7 +27,7 @@ A clear and concise description of what the bug is.
 Steps to reproduce the behavior. Include a minimal example where possible:
 
 ```js
-// eslint.config.js / prettier.config.js / stylelint.config.js (if applicable)
+// eslint.config.js / oxfmt.config.ts / stylelint.config.js (if applicable)
 ```
 
 ```ts

@@ -3,7 +3,7 @@
   "version": "1.6.0",
   "license": "MIT",
   "type": "module",
-  "description": "Shared ESLint, Prettier, Stylelint, Vale, Vite, and Vitest configs, custom lint rules, and pi coding-agent extensions - for keeping codebases maintainable when coding agents are the primary contributors.",
+  "description": "Shared ESLint, Prettier, Oxfmt, Stylelint, Vale, Vite, and Vitest configs, custom lint rules, and pi coding-agent extensions - for keeping codebases maintainable when coding agents are the primary contributors.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/coryrylan/tools.git",
@@ -35,6 +35,10 @@
     "./prettier": {
       "types": "./dist/prettier/index.d.ts",
       "default": "./dist/prettier/index.js"
+    },
+    "./oxfmt": {
+      "types": "./dist/oxfmt/index.d.ts",
+      "default": "./dist/oxfmt/index.js"
     },
     "./stylelint": {
       "types": "./dist/stylelint/index.d.ts",
@@ -107,6 +111,7 @@
     "@vitest/coverage-istanbul": ">=4.0.0",
     "eslint": ">=9",
     "eslint-plugin-jsdoc": ">=60.0.0",
+    "oxfmt": ">=0.83.0",
     "playwright": ">=1.50.0",
     "prettier": ">=3.0.0",
     "stylelint": ">=17.0.0",
@@ -128,6 +133,9 @@
       "optional": true
     },
     "@vitest/coverage-istanbul": {
+      "optional": true
+    },
+    "oxfmt": {
       "optional": true
     },
     "playwright": {
@@ -165,6 +173,7 @@
     "@vitest/coverage-istanbul": "4.1.12",
     "eslint": "10.17.0",
     "eslint-plugin-jsdoc": "64.5.4",
+    "oxfmt": "0.83.0",
     "playwright": "1.66.0",
     "prettier": "3.10.3",
     "stylelint": "17.16.0",

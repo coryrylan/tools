@@ -12,6 +12,7 @@ Which `@coryrylan/tools` surface would this feature apply to?
 
 - [ ] `@coryrylan/tools/eslint` — ESLint configs and custom rules
 - [ ] `@coryrylan/tools/prettier` — Prettier config
+- [ ] `@coryrylan/tools/oxfmt` — Oxfmt config
 - [ ] `@coryrylan/tools/stylelint` — Stylelint config
 - [ ] `@coryrylan/tools/vite` — Vite config factories and plugins
 - [ ] `@coryrylan/tools/vitest` — Vitest presets

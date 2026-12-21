@@ -8,6 +8,7 @@ export default defineConfig(
       entry: {
         'eslint/index': 'src/eslint/index.ts',
         'prettier/index': 'src/prettier/index.ts',
+        'oxfmt/index': 'src/oxfmt/index.ts',
         'stylelint/index': 'src/stylelint/index.ts',
         'vite/index': 'src/vite/index.ts',
         'vite/plugins/write-if-changed': 'src/vite/plugins/write-if-changed.ts',
