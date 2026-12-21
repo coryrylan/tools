@@ -4,7 +4,7 @@ Home of `@coryrylan/tools`: an opinionated collection of tooling configs and
 presets for agent-driven codebases - where coding agents write most of the
 code and quality has to be enforced by the toolchain rather than requested in
 prose. It covers the whole chain: linting (ESLint flat configs plus custom
-`tools/*` rules), formatting (Prettier), CSS conventions (Stylelint), prose
+`tools/*` rules), formatting (Prettier and Oxfmt), CSS conventions (Stylelint), prose
 style (Vale), library builds (Vite), and testing with coverage gates
 (Vitest). The opinions are my own personal preferences, tuned for strictness:
 every preset ships at its tightest setting, encoding what would otherwise be
@@ -19,11 +19,12 @@ rather than expecting softer defaults upstream.
 
 This is a pnpm workspace with two packages:
 
-- `projects/tools` - the `@coryrylan/tools` npm package: the ESLint plugin, its flat configs and custom `tools/*` rules, plus the Prettier, Stylelint, Vale, Vite, and Vitest surfaces.
+- `projects/tools` - the `@coryrylan/tools` npm package: the ESLint plugin, its flat configs and custom `tools/*` rules, plus the Prettier, Oxfmt, Stylelint, Vale, Vite, and Vitest surfaces.
 - `projects/docs` - the static documentation site (Eleventy + NVIDIA Elements, deployed to GitHub Pages via `.github/workflows/pages.yml`).
 
-The repository consumes every surface it ships: the root `eslint.config.js`,
-`prettier.config.js`, `stylelint.config.js`, and `.vale.ini` all resolve to
+The repository consumes its own ESLint, Oxfmt, Stylelint, Vale, Vite, and
+Vitest surfaces: the root `eslint.config.js`,
+`oxfmt.config.ts`, `stylelint.config.js`, and `.vale.ini` all resolve to
 `@coryrylan/tools`, and `projects/tools` builds and tests itself with its own
 Vite and Vitest presets.
 
@@ -45,9 +46,9 @@ If you're coming from another repository, refresh the toolchain with `mise run i
 ### Building
 
 ```sh
-mise exec -- pnpm run ci   # full gate: typecheck, build, test, eslint, prettier, stylelint, vale, docs build
+mise exec -- pnpm run ci   # full gate: typecheck, build, test, eslint, oxfmt, stylelint, vale, docs build
 mise exec -- pnpm lint     # repo-wide eslint
-pnpm run format:fix        # prettier write
+pnpm run format:fix        # oxfmt write
 ```
 
 ## License

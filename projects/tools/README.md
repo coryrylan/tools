@@ -1,7 +1,7 @@
 # @coryrylan/tools
 
-Shared tooling configs - ESLint, Prettier, Stylelint, Vale, Vite, and
-Vitest - plus custom ESLint rules for keeping codebases maintainable when
+Shared tooling configs - ESLint, Prettier, Oxfmt, Stylelint, Vale, Vite,
+and Vitest - plus custom ESLint rules for keeping codebases maintainable when
 coding agents are the primary contributors.
 
 ## Philosophy
@@ -23,6 +23,7 @@ with a deterministic check or preset that gates the diff instead.
 | ------------------------------------------------ | -------------------------------------------------------------------------------- |
 | `@coryrylan/tools/eslint`                        | Flat configs plus the custom `tools/*` rule plugin.                              |
 | `@coryrylan/tools/prettier`                      | The shared Prettier config.                                                      |
+| `@coryrylan/tools/oxfmt`                         | The shared Oxfmt config.                                                         |
 | `@coryrylan/tools/stylelint`                     | Shared Stylelint config (standard + logical properties + design-token checks).   |
 | `@coryrylan/tools/vite`                          | `createNodeLibraryBuildConfig` / `createBrowserLibraryBuildConfig` factories.    |
 | `@coryrylan/tools/vite/plugins/write-if-changed` | Vite plugin that skips writing chunks whose content didn't change.               |
@@ -97,6 +98,21 @@ Or import and spread it in a `prettier.config.js` to override options.
 Embedded template literals stay hand-formatted
 (`embeddedLanguageFormatting: 'off'`). See
 [src/prettier/docs](./src/prettier/docs/index.md).
+
+## Oxfmt
+
+```sh
+pnpm add -D @coryrylan/tools oxfmt
+```
+
+Re-export the config from `oxfmt.config.ts` (or `oxfmt.config.mts`):
+
+```ts
+export { default } from '@coryrylan/tools/oxfmt';
+```
+
+For project-specific overrides, import and spread the default export. See
+[src/oxfmt/docs](./src/oxfmt/docs/index.md).
 
 ## Stylelint
 
@@ -199,8 +215,9 @@ use.
 - `@eslint/json >=0.13.0` is only needed if you use `jsonConfig`.
 - `@html-eslint/eslint-plugin >=0.61.0` and `@html-eslint/parser >=0.61.0` are
   only needed if you use `htmlConfig`.
-- `prettier >=3` for the Prettier config; `stylelint >=17` and
-  `stylelint-config-standard >=40` for the Stylelint config.
+- `prettier >=3` for the Prettier config; `oxfmt >=0.83` for the Oxfmt
+  config (Node.js 22.18+ or 24+ for TypeScript configs); `stylelint >=17`
+  and `stylelint-config-standard >=40` for the Stylelint config.
 - `vite >=8` for the Vite factories and plugins; `vitest >=4` for the test
   presets, plus `@vitest/browser-playwright >=4`, `@vitest/coverage-istanbul >=4`,
   and `playwright >=1.50` for `browserTestConfig`.

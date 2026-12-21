@@ -52,6 +52,7 @@ multiline
 namespace(d|s)?
 npm
 NVIDIA
+Oxfmt
 parens
 Playwright
 pluggable

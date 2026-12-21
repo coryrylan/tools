@@ -12,7 +12,7 @@ An opinionated, strictness-first collection of tooling configs - linting, format
 
 ## Philosophy
 
-Prose instructions in an `AGENTS.md` file are advisory: an agent has to load them into context, interpret them correctly, and still remember them turns later. An automated gate has none of those failure modes - it runs on every diff and fails the build instead of hoping to be noticed. Every surface here replaces a paragraph an agent might skim past with a deterministic check: formatting is settled by Prettier, CSS conventions and docs prose are lint rules (Stylelint, Vale), tests carry coverage gates (Vitest), builds come from strict factories (Vite), and ESLint goes deepest - type-aware `strictTypeChecked` plus `tools/*` rules for agent-specific failure modes like dead code and unjustified disables.
+Prose instructions in an `AGENTS.md` file are advisory: an agent has to load them into context, interpret them correctly, and still remember them turns later. An automated gate has none of those failure modes - it runs on every diff and fails the build instead of hoping to be noticed. Every surface here replaces a paragraph an agent might skim past with a deterministic check: formatting is settled by Prettier or Oxfmt, CSS conventions and docs prose are lint rules (Stylelint, Vale), tests carry coverage gates (Vitest), builds come from strict factories (Vite), and ESLint goes deepest - type-aware `strictTypeChecked` plus `tools/*` rules for agent-specific failure modes like dead code and unjustified disables.
 
 The defaults are personal and deliberately strict. Relax specific rules per project - a loosened rule in your config is a visible decision, while a lax default is invisible everywhere.
 
@@ -23,6 +23,7 @@ The defaults are personal and deliberately strict. Relax specific rules per proj
 | [ESLint](eslint/)         | Flat configs plus the full catalog of custom `tools/*` rules.                                   |
 | [Pi](pi/)                 | Extensions for the pi coding agent - spoken greetings, audio turn summaries, and project hooks.  |
 | [Prettier](prettier/)     | One shared formatting config, referenced straight from `package.json`.                           |
+| [Oxfmt](oxfmt/)           | One shared formatting config, imported by `oxfmt.config.ts`.                                    |
 | [Stylelint](stylelint/)   | Standard config plus logical-property and design-token enforcement.                              |
 | [Vale](vale/)             | Prose-lint starter kit: ini template plus a shared accept/reject vocabulary.                     |
 | [Vite](vite/)             | Library build config factories plus the `write-if-changed` and `dts` plugins.                    |
@@ -33,10 +34,10 @@ The defaults are personal and deliberately strict. Relax specific rules per proj
 Install the package and the tools you plan to use:
 
 ```sh
-pnpm add -D @coryrylan/tools eslint typescript typescript-eslint prettier stylelint
+pnpm add -D @coryrylan/tools eslint typescript typescript-eslint oxfmt stylelint
 ```
 
-Wire up ESLint, Prettier, and Stylelint:
+Wire up ESLint, Oxfmt, and Stylelint:
 
 ```js
 // eslint.config.js
@@ -45,10 +46,9 @@ import { typescriptConfig, jsonConfig } from '@coryrylan/tools/eslint';
 export default [...typescriptConfig, ...jsonConfig];
 ```
 
-```json
-{
-  "prettier": "@coryrylan/tools/prettier"
-}
+```ts
+// oxfmt.config.ts
+export { default } from '@coryrylan/tools/oxfmt';
 ```
 
 ```js

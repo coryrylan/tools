@@ -1,7 +1,7 @@
 // Loads the per-surface markdown docs that live in the @coryrylan/tools
 // package itself (projects/tools/src/<surface>/docs/index.md - the source of
-// truth for each tool surface: eslint, prettier, stylelint, vale, vite,
-// vitest) and validates them against the package's own exports map so the
+// truth for each tool surface: eslint, prettier, oxfmt, stylelint, vale,
+// vite, vitest) and validates them against the package's own exports map so the
 // published site can never drift from what the package actually ships.
 // Consumed by eleventy.config.js to generate one page per surface and the
 // surface section of llms.txt as Eleventy virtual templates.
