@@ -6,11 +6,11 @@
 @import '@nvidia-elements/styles/view-transitions.css';
 
 main :is(h1) {
-  padding-block: 0 var(--nve-ref-space-md);
+  padding-block: 0 var(--nve-ref-size-400);
 }
 
 main :is(h2, h3, h4) {
-  padding-block: var(--nve-ref-space-xl) var(--nve-ref-space-md);
+  padding-block: var(--nve-ref-size-800) var(--nve-ref-size-400);
 }
 
 main {
@@ -19,7 +19,7 @@ main {
   margin: var(--nve-ref-space-lg) auto;
 
   h1 + h2 {
-    padding-block: 0 var(--nve-ref-space-lg);
+    padding-block: 0 var(--nve-ref-size-600);
   }
 }
 

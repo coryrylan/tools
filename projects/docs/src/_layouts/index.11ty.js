@@ -21,11 +21,15 @@ export function render(data) {
 
   const navItems = [{ label: 'Introduction', href: './', url: '/' }, ...data.surfaces.map(surfaceNavItem)];
 
+  // Keep each menu item in one balanced template literal: the HTML parser in
+  // @nvidia-elements/lint reads partial tag strings (a standalone open tag)
+  // as unclosed elements and misreports the rest of the document.
   const menuItems = navItems
-    .map(item => {
-      const openTag = isSelected(item, currentUrl) ? '<nve-menu-item selected>' : '<nve-menu-item>';
-      return `${openTag}<a href="${item.href}">${item.label}</a></nve-menu-item>`;
-    })
+    .map(item =>
+      isSelected(item, currentUrl)
+        ? `<nve-menu-item selected><a href="${item.href}">${item.label}</a></nve-menu-item>`
+        : `<nve-menu-item><a href="${item.href}">${item.label}</a></nve-menu-item>`
+    )
     .join('\n                  ');
 
   return /* html */ `
