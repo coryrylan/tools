@@ -7,3 +7,12 @@ allowBuilds:
   protobufjs: false
   # esbuild uses its optional platform binary without postinstall.
   esbuild: false
+minimumReleaseAgeExclude:
+  - '@earendil-works/pi-agent-core@1.11.0'
+  - '@earendil-works/pi-ai@1.11.0'
+  - '@earendil-works/pi-codemode@1.11.0'
+  - '@earendil-works/pi-coding-agent@1.11.0'
+  - '@earendil-works/pi-mcp@1.11.0'
+  - '@earendil-works/pi-schema@1.11.0'
+  - '@earendil-works/pi-telemetry@1.11.0'
+  - '@earendil-works/pi-tui@1.11.0'
