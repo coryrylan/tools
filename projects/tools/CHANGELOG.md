@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/coryrylan/tools/compare/tools-v1.7.0...tools-v1.7.1) (2026-12-22)
+
+### Bug Fixes
+
+* **tools:** update dependencies ([8118ac1](https://github.com/coryrylan/tools/commit/8118ac114cc9cdc2670487bf910f946d49377c92))
+
 ## [1.7.0](https://github.com/coryrylan/tools/compare/tools-v1.6.0...tools-v1.7.0) (2026-12-21)
 
 ### Features
