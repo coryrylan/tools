@@ -181,7 +181,7 @@
     "typebox": "1.4.9",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "typescript-go": "npm:typescript@7.0.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "vite": "8.4.4",
     "vitest": "4.1.12",
     "wireit": "0.15.0"
@@ -196,7 +196,7 @@
       ]
     },
     "typecheck": {
-      "command": "node ./node_modules/typescript-go/bin/tsc -p tsconfig.json --noEmit && node ./node_modules/typescript-go/bin/tsc -p tsconfig.node.json --noEmit",
+      "command": "node ./node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit && node ./node_modules/@typescript/native/bin/tsc -p tsconfig.node.json --noEmit",
       "files": [
         "src/**/*.ts",
         "tsconfig.json",
@@ -207,7 +207,7 @@
       "output": []
     },
     "build": {
-      "command": "vite build && node ./node_modules/typescript-go/bin/tsc -p tsconfig.build.json",
+      "command": "vite build && node ./node_modules/@typescript/native/bin/tsc -p tsconfig.build.json",
       "dependencies": [
         "typecheck"
       ],

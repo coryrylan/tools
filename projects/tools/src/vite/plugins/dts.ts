@@ -15,14 +15,14 @@ export interface DtsPluginOptions {
   readonly project?: string;
   /** Directory declarations are emitted into, resolved against `process.cwd()`. @default 'dist' */
   readonly outDir?: string;
-  /** Package providing the `bin/tsc` entry point to shell out to - swap in `'typescript-go'` for the native compiler alias. @default 'typescript' */
+  /** Package providing the `bin/tsc` entry point to shell out to - swap in `'@typescript/native'` for the native compiler alias. @default 'typescript' */
   readonly compilerPackage?: string;
 }
 
 /**
  * Resolves `<compilerPackage>/bin/tsc` from the *consuming* project's
  * dependency tree, not this package's - a monorepo consumer commonly pins a
- * different TypeScript (or `typescript-go`) than this package built with.
+ * different TypeScript (or `@typescript/native`) than this package built with.
  */
 function resolveTscBinaryPath(compilerPackage: string): string | undefined {
   try {
@@ -77,7 +77,7 @@ function runTsc(args: string[]): Promise<void> {
 
 /**
  * Generates a library's type declarations via the consumer's own tsc (or
- * `typescript-go`). Copies hand-written `.d.ts` files tsc wouldn't emit;
+ * `@typescript/native`). Copies hand-written `.d.ts` files tsc wouldn't emit;
  * watch builds add `--incremental` caching. Warns and no-ops if
  * `compilerPackage` can't be resolved.
  */
