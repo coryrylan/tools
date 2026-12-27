@@ -3,7 +3,7 @@ lockfile = true
 npm.package_manager = "pnpm"
 
 [tools]
-node = "26.8.1"
+node = "26.13.1"
 pnpm = "12.23.0"
 vale = "3.15.1"
 

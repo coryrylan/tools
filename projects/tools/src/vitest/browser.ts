@@ -10,7 +10,7 @@ const isWatchMode = process.argv.includes('--watch');
 // `exactOptionalPropertyTypes` treats an explicit `undefined` as distinct
 // from an absent key, so the CI-only pin is built as a conditionally
 // present object instead of `maxWorkers: isCi ? 1 : undefined`.
-const ciConcurrencyLimits = isCi ? { maxWorkers: 1, maxConcurrency: 1 } : {};
+const ciConcurrencyLimits = isCi ? { maxWorkers: 1, maxConcurrency: 1, fileParallelism: false } : {};
 
 /**
  * Vitest config for browser-mode tests via Playwright. Separate from
@@ -42,10 +42,6 @@ export const browserTestConfig: ViteUserConfig = {
     testTimeout: 60000,
     hookTimeout: 30000,
     browser: {
-      // Multiple parallel browser instances are expensive in CI; run files
-      // serially there instead.
-      // eslint-disable-next-line @typescript-eslint/no-deprecated -- intentional: this package's vitest peer floor is >=4.0.0, where `browser.fileParallelism` is the supported field, and the top-level replacement also governs non-browser file scheduling.
-      fileParallelism: !isCi,
       enabled: true,
       provider: playwright({
         launchOptions: {

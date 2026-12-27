@@ -11,18 +11,18 @@
     "clean": "rm -rf dist .eslintcache"
   },
   "dependencies": {
-    "@nvidia-elements/code": "2.5.0",
-    "@nvidia-elements/core": "2.32.3",
+    "@nvidia-elements/code": "2.5.4",
+    "@nvidia-elements/core": "2.34.0",
     "@nvidia-elements/styles": "2.2.1",
-    "@nvidia-elements/themes": "2.0.3"
+    "@nvidia-elements/themes": "2.0.4"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy": "3.2.0",
     "@11ty/eleventy-plugin-vite": "8.0.0",
     "@coryrylan/tools": "workspace:*",
-    "@nvidia-elements/lint": "2.10.4",
+    "@nvidia-elements/lint": "2.11.0",
     "eslint": "10.17.0",
-    "markdown-it": "15.1.0",
+    "markdown-it": "15.2.1",
     "wireit": "0.15.0"
   },
   "wireit": {
