@@ -3,9 +3,9 @@ lockfile = true
 npm.package_manager = "pnpm"
 
 [tools]
-node = "26.13.1"
-pnpm = "12.23.0"
-vale = "3.15.1"
+node = "26.15.1"
+pnpm = "12.31.0"
+vale = "3.33.2"
 
 [tasks.clean]
 run = ["git clean -dfX"]
