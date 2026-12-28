@@ -181,6 +181,36 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@nvidia-elements/code':
+      specifier: 2.5.4
+      version: 2.5.4
+    '@nvidia-elements/core':
+      specifier: 2.34.0
+      version: 2.34.0
+    '@nvidia-elements/styles':
+      specifier: 2.2.1
+      version: 2.2.1
+    '@nvidia-elements/themes':
+      specifier: 2.0.4
+      version: 2.0.4
+    eslint:
+      specifier: 10.17.0
+      version: 10.17.0
+    oxfmt:
+      specifier: 0.84.0
+      version: 0.84.0
+    stylelint:
+      specifier: 18.3.0
+      version: 18.3.0
+    stylelint-config-standard:
+      specifier: 41.1.0
+      version: 41.1.0
+    wireit:
+      specifier: 0.15.0
+      version: 0.15.0
+
 importers:
 
   .:
@@ -195,16 +225,16 @@ importers:
         specifier: workspace:*
         version: link:projects/tools
       '@nvidia-elements/code':
-        specifier: 2.5.4
+        specifier: 'catalog:'
         version: 2.5.4(@nvidia-elements/core@2.34.0(@nvidia-elements/themes@2.0.4))(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/core':
-        specifier: 2.34.0
+        specifier: 'catalog:'
         version: 2.34.0(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/styles':
-        specifier: 2.2.1
+        specifier: 'catalog:'
         version: 2.2.1(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/themes':
-        specifier: 2.0.4
+        specifier: 'catalog:'
         version: 2.0.4
       '@semantic-release/changelog':
         specifier: 8.0.0
@@ -228,7 +258,7 @@ importers:
         specifier: 10.4.3
         version: 10.4.3
       eslint:
-        specifier: 10.17.0
+        specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       husky:
         specifier: 9.1.7
@@ -237,34 +267,34 @@ importers:
         specifier: 6.58.0
         version: 6.58.0
       oxfmt:
-        specifier: 0.84.0
+        specifier: 'catalog:'
         version: 0.84.0
       semantic-release:
         specifier: 26.0.3
         version: 26.0.3(supports-color@7.2.0)
       stylelint:
-        specifier: 18.3.0
+        specifier: 'catalog:'
         version: 18.3.0
       stylelint-config-standard:
-        specifier: 41.1.0
+        specifier: 'catalog:'
         version: 41.1.0(stylelint@18.3.0)
       wireit:
-        specifier: 0.15.0
+        specifier: 'catalog:'
         version: 0.15.0
 
   projects/docs:
     dependencies:
       '@nvidia-elements/code':
-        specifier: 2.5.4
+        specifier: 'catalog:'
         version: 2.5.4(@nvidia-elements/core@2.34.0(@nvidia-elements/themes@2.0.4))(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/core':
-        specifier: 2.34.0
+        specifier: 'catalog:'
         version: 2.34.0(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/styles':
-        specifier: 2.2.1
+        specifier: 'catalog:'
         version: 2.2.1(@nvidia-elements/themes@2.0.4)
       '@nvidia-elements/themes':
-        specifier: 2.0.4
+        specifier: 'catalog:'
         version: 2.0.4
     devDependencies:
       '@11ty/eleventy':
@@ -280,13 +310,13 @@ importers:
         specifier: 2.11.0
         version: 2.11.0(@nvidia-elements/themes@2.0.4)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint:
-        specifier: 10.17.0
+        specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       markdown-it:
         specifier: 15.2.1
         version: 15.2.1
       wireit:
-        specifier: 0.15.0
+        specifier: 'catalog:'
         version: 0.15.0
 
   projects/tools:
@@ -325,13 +355,13 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       eslint:
-        specifier: 10.17.0
+        specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-plugin-jsdoc:
         specifier: 65.10.1
         version: 65.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(typescript@7.1.2)
       oxfmt:
-        specifier: 0.84.0
+        specifier: 'catalog:'
         version: 0.84.0
       playwright:
         specifier: 1.66.1
@@ -340,10 +370,10 @@ importers:
         specifier: 3.10.3
         version: 3.10.3
       stylelint:
-        specifier: 18.3.0
+        specifier: 'catalog:'
         version: 18.3.0
       stylelint-config-standard:
-        specifier: 41.1.0
+        specifier: 'catalog:'
         version: 41.1.0(stylelint@18.3.0)
       typebox:
         specifier: 1.4.12
@@ -361,7 +391,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       wireit:
-        specifier: 0.15.0
+        specifier: 'catalog:'
         version: 0.15.0
 
 packages:
